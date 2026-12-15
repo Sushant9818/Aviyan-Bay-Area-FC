@@ -1,0 +1,177 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum CategoryName {
+  OPEN
+  AGE_35_PLUS
+  AGE_40_PLUS
+}
+
+enum TeamStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum FeeStatus {
+  UNPAID
+  PAID
+}
+
+enum MatchStatus {
+  SCHEDULED
+  LIVE
+  FINISHED
+}
+
+enum GoalType {
+  NORMAL
+  PENALTY
+  OWN_GOAL
+}
+
+enum Role {
+  CAPTAIN
+  ADMIN
+}
+
+model Tournament {
+  id          String     @id @default(cuid())
+  slug        String?    @unique
+  posterUrl   String?
+  isCurrent   Boolean    @default(false)
+  name        String
+  year        Int
+  startDate   DateTime
+  endDate     DateTime
+  regCloseAt  DateTime
+  venue       String
+  drawDate    DateTime?
+  drawVenue   String?
+  entryFee    Int        @default(750)
+  categories  Category[]
+  createdAt   DateTime   @default(now())
+}
+
+model Category {
+  id           String       @id @default(cuid())
+  tournamentId String
+  tournament   Tournament   @relation(fields: [tournamentId], references: [id])
+  name         CategoryName
+  minAge       Int?
+  teams        Team[]
+  groups       Group[]
+
+  @@unique([tournamentId, name])
+}
+
+// id = Supabase Auth user id (auth.users.id). Row created on first sign-in.
+model User {
+  id        String   @id
+  email     String   @unique
+  role      Role     @default(CAPTAIN)
+  teams     Team[]   @relation("CaptainTeams")
+  auditLogs AuditLog[]
+  createdAt DateTime @default(now())
+}
+
+model Team {
+  id            String     @id @default(cuid())
+  categoryId    String
+  category      Category   @relation(fields: [categoryId], references: [id])
+  name          String
+  captainUserId String?
+  captain       User?      @relation("CaptainTeams", fields: [captainUserId], references: [id])
+  captainName   String
+  captainPhone  String
+  captainEmail  String
+  logoUrl       String?
+  editPinHash   String?
+  editPinFailures Int      @default(0)
+  editPinLockedUntil DateTime?
+  status        TeamStatus @default(PENDING)
+  feeStatus     FeeStatus  @default(UNPAID)
+  groupId       String?
+  group         Group?     @relation(fields: [groupId], references: [id], onDelete: SetNull)
+  players       Player[]
+  homeMatches   Match[]    @relation("HomeTeam")
+  awayMatches   Match[]    @relation("AwayTeam")
+  goals         Goal[]
+  createdAt     DateTime   @default(now())
+
+  @@unique([categoryId, name])
+}
+
+model Player {
+  id           String   @id @default(cuid())
+  teamId       String
+  team         Team     @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  fullName     String
+  jerseyNumber Int
+  position     String?
+  dateOfBirth  DateTime
+  phone        String?
+  email        String?
+  goals        Goal[]
+
+  @@unique([teamId, jerseyNumber])
+}
+
+model Group {
+  id         String   @id @default(cuid())
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id])
+  name       String
+  teams      Team[]
+  matches    Match[]
+
+  @@unique([categoryId, name])
+}
+
+model Match {
+  id          String      @id @default(cuid())
+  groupId     String
+  group       Group       @relation(fields: [groupId], references: [id])
+  matchNumber Int
+  homeTeamId  String
+  homeTeam    Team        @relation("HomeTeam", fields: [homeTeamId], references: [id])
+  awayTeamId  String
+  awayTeam    Team        @relation("AwayTeam", fields: [awayTeamId], references: [id])
+  scheduledAt DateTime
+  pitch       String?
+  status      MatchStatus @default(SCHEDULED)
+  homeScore   Int         @default(0)
+  awayScore   Int         @default(0)
+  goals       Goal[]
+}
+
+model Goal {
+  id       String   @id @default(cuid())
+  matchId  String
+  match    Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  playerId String?
+  player   Player?  @relation(fields: [playerId], references: [id])
+  teamId   String
+  team     Team     @relation(fields: [teamId], references: [id])
+  minute   Int
+  type     GoalType @default(NORMAL)
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  action    String
+  entity    String
+  entityId  String
+  before    Json?
+  after     Json?
+  createdAt DateTime @default(now())
+}

@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* Palette from the club logo + tournament poster */
+:root {
+  --ink: #141c2b; /* logo navy */
+  --signal: #f7931e; /* logo orange */
+  --paper: #f3f1ec; /* logo off-white */
+  --rule: #d6d1c4; /* printed tie-sheet rule */
+  --muted: #5b6375;
+  --background: var(--paper);
+  --foreground: var(--ink);
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-signal: var(--signal);
+  --color-paper: var(--paper);
+  --color-rule: var(--rule);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-barlow);
+  --font-display: var(--font-barlow-condensed);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), sans-serif;
+  letter-spacing: -0.005em;
+  line-height: 0.95;
+}
+
+/* Numerals in scores and tables: tabular, condensed display */
+.score {
+  font-family: var(--font-display), sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
