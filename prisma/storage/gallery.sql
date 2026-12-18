@@ -13,9 +13,9 @@ create policy "gallery public read" on storage.objects
 drop policy if exists "gallery admin upload" on storage.objects;
 create policy "gallery admin upload" on storage.objects
   for insert to authenticated
-  with check (bucket_id = 'gallery' and (auth.jwt() ->> 'email') = 'prasusan123@gmail.com');
+  with check (bucket_id = 'gallery' and (auth.jwt() ->> 'email') in ('prasusan123@gmail.com', 'aviyanbayarea@gmail.com'));
 
 drop policy if exists "gallery admin delete" on storage.objects;
 create policy "gallery admin delete" on storage.objects
   for delete to authenticated
-  using (bucket_id = 'gallery' and (auth.jwt() ->> 'email') = 'prasusan123@gmail.com');
+  using (bucket_id = 'gallery' and (auth.jwt() ->> 'email') in ('prasusan123@gmail.com', 'aviyanbayarea@gmail.com'));

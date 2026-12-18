@@ -13,9 +13,9 @@ create policy "posters public read" on storage.objects
 drop policy if exists "posters admin upload" on storage.objects;
 create policy "posters admin upload" on storage.objects
   for insert to authenticated
-  with check (bucket_id = 'posters' and (auth.jwt() ->> 'email') = 'prasusan123@gmail.com');
+  with check (bucket_id = 'posters' and (auth.jwt() ->> 'email') in ('prasusan123@gmail.com', 'aviyanbayarea@gmail.com'));
 
 drop policy if exists "posters admin delete" on storage.objects;
 create policy "posters admin delete" on storage.objects
   for delete to authenticated
-  using (bucket_id = 'posters' and (auth.jwt() ->> 'email') = 'prasusan123@gmail.com');
+  using (bucket_id = 'posters' and (auth.jwt() ->> 'email') in ('prasusan123@gmail.com', 'aviyanbayarea@gmail.com'));

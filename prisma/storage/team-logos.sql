@@ -19,4 +19,4 @@ create policy "team logos public upload" on storage.objects
 drop policy if exists "team logos admin delete" on storage.objects;
 create policy "team logos admin delete" on storage.objects
   for delete to authenticated
-  using (bucket_id = 'team-logos' and (auth.jwt() ->> 'email') = 'prasusan123@gmail.com');
+  using (bucket_id = 'team-logos' and (auth.jwt() ->> 'email') in ('prasusan123@gmail.com', 'aviyanbayarea@gmail.com'));
