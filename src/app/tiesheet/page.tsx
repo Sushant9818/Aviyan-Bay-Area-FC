@@ -12,7 +12,7 @@ export default async function TieSheetPage({ searchParams }: { searchParams: Pro
 
   return (
     <section className="mx-auto max-w-4xl px-5 py-12">
-      <h1 className="text-6xl font-800">Tie-sheet</h1>
+      <h1 className="text-4xl font-extrabold text-ink md:text-5xl">Tie-sheet</h1>
       <article className="mt-8 bg-white p-8 shadow-[0_1px_0_var(--rule)] ring-1 ring-rule">
         <header className="flex items-center justify-between border-b-4 border-ink pb-4">
           <div>

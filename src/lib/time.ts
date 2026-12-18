@@ -53,3 +53,13 @@ export function ageOn(dateOfBirth: Date, ref: Date) {
   if (m < 0 || (m === 0 && ref.getUTCDate() < dateOfBirth.getUTCDate())) age--;
   return age;
 }
+
+// Event date range in one line: "March 6 & 7, 2027", or "March 6 – April 2, 2027" across months.
+export function formatEventDates(start: Date, end: Date) {
+  const sameMonth = formatPacific(start, { month: "long" }) === formatPacific(end, { month: "long" }) && start.getTime() !== end.getTime();
+  const sameDay = start.getTime() === end.getTime();
+  const year = formatPacific(end, { year: "numeric" });
+  if (sameDay) return `${formatPacific(start, { month: "long", day: "numeric" })}, ${year}`;
+  if (sameMonth) return `${formatPacific(start, { month: "long", day: "numeric" })} & ${formatPacific(end, { day: "numeric" })}, ${year}`;
+  return `${formatPacific(start, { month: "long", day: "numeric" })} – ${formatPacific(end, { month: "long", day: "numeric" })}, ${year}`;
+}

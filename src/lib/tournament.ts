@@ -46,6 +46,8 @@ type EventInput = {
   drawVenue: string | null;
   entryFee: number;
   posterUrl?: string | null; // undefined = keep the current poster
+  kind?: "TEAM" | "INFO";
+  details?: string | null;
 };
 
 function validateEvent(input: EventInput) {
@@ -73,11 +75,13 @@ export async function createEvent(input: EventInput & { makeCurrent: boolean }) 
           drawVenue: input.drawVenue,
           entryFee: input.entryFee,
           posterUrl: input.posterUrl ?? null,
+          kind: input.kind ?? "TEAM",
+          details: input.details ?? null,
           isCurrent: input.makeCurrent,
         },
       });
-      // Every event gets the three standard categories.
-      await tx.category.createMany({
+      // Team events get the three standard categories. Info events have none.
+      if ((input.kind ?? "TEAM") === "TEAM") await tx.category.createMany({
         data: [
           { tournamentId: event.id, name: CategoryName.OPEN, minAge: null },
           { tournamentId: event.id, name: CategoryName.AGE_35_PLUS, minAge: 35 },
@@ -109,6 +113,8 @@ export async function updateEvent(id: string, input: EventInput) {
         drawVenue: input.drawVenue,
         entryFee: input.entryFee,
         ...(input.posterUrl !== undefined && { posterUrl: input.posterUrl }),
+        kind: input.kind ?? "TEAM",
+        details: input.details ?? null,
       },
     });
   } catch (e) {

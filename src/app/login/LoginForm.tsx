@@ -23,7 +23,7 @@ export function LoginForm() {
         <input name="email" type="email" required autoComplete="email" className="mt-1 w-full rounded border border-rule bg-white px-3 py-2 focus:border-signal focus:outline-none" />
       </label>
       {state.error && <p role="alert" className="font-semibold text-red-700">{state.error}</p>}
-      <button disabled={pending} className="justify-self-start rounded bg-ink px-6 py-3 font-semibold text-paper hover:bg-signal hover:text-ink disabled:opacity-60">
+      <button disabled={pending} className="justify-self-start rounded-full bg-signal px-6 py-3 font-semibold text-white hover:bg-ink disabled:opacity-60">
         {pending ? "Sending…" : "Email me a sign-in link"}
       </button>
     </form>

@@ -46,6 +46,8 @@ model Tournament {
   id          String     @id @default(cuid())
   slug        String?    @unique
   posterUrl   String?
+  kind        String     @default("TEAM") // TEAM = teams, draw, standings; INFO = details page only
+  details     String?
   isCurrent   Boolean    @default(false)
   name        String
   year        Int
@@ -57,6 +59,7 @@ model Tournament {
   drawVenue   String?
   entryFee    Int        @default(750)
   categories  Category[]
+  registrations Registration[]
   createdAt   DateTime   @default(now())
 }
 
@@ -174,4 +177,18 @@ model AuditLog {
   before    Json?
   after     Json?
   createdAt DateTime @default(now())
+}
+
+// Individual sign-ups for info events (e.g. chess): one row per player per event.
+model Registration {
+  id           String     @id @default(cuid())
+  tournamentId String
+  tournament   Tournament @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  fullName     String
+  email        String
+  phone        String
+  dateOfBirth  DateTime
+  createdAt    DateTime   @default(now())
+
+  @@unique([tournamentId, email])
 }

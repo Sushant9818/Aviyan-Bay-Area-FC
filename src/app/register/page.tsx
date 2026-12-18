@@ -10,7 +10,7 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
   const closed = new Date() > event.regCloseAt;
   return (
     <section className="mx-auto max-w-6xl px-5 py-12">
-      <h1 className="text-6xl font-800">Register a team</h1>
+      <h1 className="text-4xl font-extrabold text-ink md:text-5xl">Register a team</h1>
       <p className="mt-3 max-w-xl text-muted">
         {event.name}. Entry fee ${event.entryFee}. Registration closes {formatDay(event.regCloseAt)}. The club approves each team before it appears on the site.
       </p>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { listEvents } from "@/lib/tournament";
-import { formatDay } from "@/lib/time";
+import { formatDay, formatEventDates } from "@/lib/time";
 
 export const dynamic = "force-dynamic";
 
@@ -8,7 +8,7 @@ export default async function EventsPage() {
   const events = await listEvents();
   return (
     <section className="mx-auto max-w-6xl px-5 py-12">
-      <h1 className="text-6xl font-800">Events</h1>
+      <h1 className="text-4xl font-extrabold text-ink md:text-5xl">Events</h1>
       <p className="mt-3 text-muted">Tournaments run by Aviyan Bay Area FC.</p>
       <ul className="mt-10 grid gap-px bg-rule sm:grid-cols-2">
         {events.map((e) => (
@@ -20,7 +20,7 @@ export default async function EventsPage() {
               )}
               <span>
                 <span className="text-3xl font-800">{e.name}</span>
-                <span className="mt-2 block text-muted">{formatDay(e.startDate)} · {e.venue}</span>
+                <span className="mt-2 block text-muted">{formatEventDates(e.startDate, e.endDate)} · {e.venue}</span>
               </span>
             </Link>
           </li>

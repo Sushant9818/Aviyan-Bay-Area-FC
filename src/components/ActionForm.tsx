@@ -30,7 +30,7 @@ export function SubmitButton({ children, className, pendingText = "Saving…" }:
 }
 
 export const inputClass = "mt-1 w-full rounded border border-rule bg-white px-3 py-2 focus:border-signal focus:outline-none";
-export const primaryBtn = "rounded bg-ink px-5 py-2 font-semibold text-paper hover:bg-signal hover:text-ink";
-export const accentBtn = "rounded bg-signal px-4 py-2 font-semibold text-ink hover:bg-ink hover:text-paper";
-export const ghostBtn = "rounded border border-ink px-3 py-1.5 text-sm font-semibold hover:bg-ink hover:text-paper";
+export const primaryBtn = "rounded-full bg-signal px-6 py-2.5 font-semibold text-white hover:bg-ink";
+export const accentBtn = "rounded-full bg-signal px-5 py-2.5 font-semibold text-white hover:bg-ink";
+export const ghostBtn = "rounded-full border border-signal px-4 py-1.5 text-sm font-semibold text-signal hover:bg-signal hover:text-white";
 export const dangerBtn = "rounded border border-red-700 px-3 py-1.5 text-sm font-semibold text-red-700 hover:bg-red-700 hover:text-paper";

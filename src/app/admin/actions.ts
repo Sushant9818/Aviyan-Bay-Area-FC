@@ -12,6 +12,7 @@ import { ACTIVE_EVENT_COOKIE } from "@/lib/active-event";
 import { MAX_PHOTO_BYTES, deletePhoto, uploadPhoto } from "@/lib/gallery";
 import { uploadPoster } from "@/lib/posters";
 import { logoFrom } from "@/lib/team-logos";
+import { removeRegistration } from "@/lib/registrations";
 import type { ActionState } from "@/components/ActionForm";
 
 const str = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
@@ -50,6 +51,8 @@ function eventFields(fd: FormData) {
     drawDate,
     drawVenue: str(fd, "drawVenue") || null,
     entryFee: int(fd, "entryFee"),
+    kind: str(fd, "kind") === "INFO" ? ("INFO" as const) : ("TEAM" as const),
+    details: str(fd, "details") || null,
   };
 }
 
@@ -232,3 +235,10 @@ export async function deletePhotoAction(_p: ActionState, fd: FormData): Promise<
   return { ok: "Photo deleted." };
 }
 
+
+// ---------- Event sign-ups ----------
+
+export async function removeRegistrationAction(_p: ActionState, fd: FormData): Promise<ActionState> {
+  if (str(fd, "confirm") !== "yes") return { error: "Tick 'Confirm' first." };
+  return guarded("Sign-up removed.", () => removeRegistration(str(fd, "id")));
+}

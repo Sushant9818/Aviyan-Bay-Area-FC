@@ -3,7 +3,7 @@ export const dynamic = "force-dynamic";
 export default function ContactPage() {
   return (
     <section className="mx-auto max-w-3xl px-5 py-12">
-      <h1 className="text-6xl font-800">Contact</h1>
+      <h1 className="text-4xl font-extrabold text-ink md:text-5xl">Contact</h1>
       <p className="mt-3 text-muted">Questions about teams, registration or the tournament.</p>
       <dl className="mt-10 grid gap-6 sm:grid-cols-2">
         <div>
@@ -25,8 +25,8 @@ export default function ContactPage() {
           </dd>
         </div>
         <div className="sm:col-span-2">
-          <dt className="text-muted">Venue</dt>
-          <dd className="text-xl font-semibold">MLK Soccer Field, Richmond, CA</dd>
+          <dt className="text-muted">Based in</dt>
+          <dd className="text-xl font-semibold">San Francisco Bay Area, CA</dd>
         </div>
       </dl>
     </section>

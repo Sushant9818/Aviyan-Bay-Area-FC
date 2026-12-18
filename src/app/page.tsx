@@ -1,120 +1,93 @@
 import Link from "next/link";
-import { MatchStatus } from "@prisma/client";
-import { MatchCard } from "@/components/MatchCard";
-import { listMatches, listTeams, getTopScorers } from "@/lib/tournament";
+import { listTeams } from "@/lib/tournament";
 import { publicEvent } from "@/lib/public-event";
-import { formatDay, formatPacific } from "@/lib/time";
+import { formatDay, formatEventDates, formatPacific } from "@/lib/time";
 import { CATEGORY_OPTIONS } from "@/lib/rules";
 
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const event = await publicEvent();
-  const [approved, finished, upcoming, scorers] = await Promise.all([
-    listTeams(event.id, { approvedOnly: true }),
-    listMatches(event.id, { statuses: [MatchStatus.FINISHED] }),
-    listMatches(event.id, { statuses: [MatchStatus.SCHEDULED, MatchStatus.LIVE] }),
-    getTopScorers(event.id),
-  ]);
-  const latestResults = [...finished].reverse().slice(0, 6);
-  const nextUp = upcoming.slice(0, 4);
-  const topFive = scorers.slice(0, 5);
+  const approved = await listTeams(event.id, { approvedOnly: true });
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-ink text-paper">
-        {/* Team photo behind the hero; dark overlay keeps the text readable */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/team-photo.jpg" alt="" aria-hidden className="absolute inset-0 -z-10 h-full w-full object-cover object-[center_30%] [image-rendering:auto]" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/75 via-ink/20 to-transparent" />
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[1.3fr_1fr] md:py-24">
+      <section className="mx-auto max-w-6xl px-5 py-16 md:py-24">
+        <div className="grid items-center gap-12 md:grid-cols-2">
           <div>
-            <h1 className="text-[clamp(3.5rem,11vw,8rem)] font-800 text-paper">{event.name}</h1>
-            <p className="mt-6 max-w-md text-xl">
-              {formatPacific(event.startDate, { month: "long", day: "numeric" })}
-              {" & "}
-              {formatPacific(event.endDate, { day: "numeric", year: "numeric" })} at {event.venue}.
+            <h1 className="text-5xl font-extrabold leading-tight text-ink md:text-6xl">
+              Enriching Communities Through <span className="text-signal">Sports &amp; Recreation</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lg text-muted">
+              Since 2018, Aviyan Bay Area has been promoting physical wellness, social interaction, and community spirit through inclusive
+              sports and recreational programs in the San Francisco Bay Area.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/register" className="rounded bg-signal px-5 py-3 font-semibold text-ink hover:bg-paper">
-                Register your team
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link href="/events" className="rounded-full bg-signal px-7 py-3 font-semibold text-white hover:bg-ink">
+                View Our Events
               </Link>
-              <Link href="/fixtures" className="rounded border border-paper/40 px-5 py-3 font-semibold hover:border-signal hover:text-signal">
-                View fixtures
+              <Link href="/donation" className="rounded-full border-2 border-signal px-7 py-3 font-semibold text-signal hover:bg-signal hover:text-white">
+                Support Our Mission
               </Link>
+            </div>
+            <p className="mt-6 text-sm text-muted">
+              Next event: <span className="font-semibold text-ink">{event.name}</span>, {formatEventDates(event.startDate, event.endDate)} at {event.venue}.
+            </p>
+          </div>
+          <div className="flex justify-center">
+            <div className="flex h-72 w-72 items-center justify-center rounded-full bg-white p-8 shadow-xl md:h-96 md:w-96">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/abafc-logo.png" alt="Aviyan Bay Area FC logo" className="h-full w-full object-contain" />
             </div>
           </div>
-          <dl className="grid content-end gap-6 self-end border-l-2 border-signal pl-6">
-            <div>
-              <dt className="text-sm text-paper/70">Approved teams</dt>
-              <dd className="score text-6xl font-800">{approved.length}</dd>
-            </div>
-            <div>
-              <dt className="text-sm text-paper/70">Entry fee per team</dt>
-              <dd className="score text-6xl font-800">${event.entryFee}</dd>
-            </div>
-            <div>
-              <dt className="text-sm text-paper/70">Categories</dt>
-              <dd className="text-xl font-semibold">{CATEGORY_OPTIONS.map((c) => c.label).join(" · ")}</dd>
-            </div>
-          </dl>
         </div>
+        <dl className="mt-16 grid grid-cols-3 gap-6 text-center">
+          <div>
+            <dt className="text-sm text-muted md:text-base">Years of Service</dt>
+            <dd className="score text-4xl font-extrabold text-signal md:text-5xl">7+</dd>
+          </div>
+          <div>
+            <dt className="text-sm text-muted md:text-base">Community Members</dt>
+            <dd className="score text-4xl font-extrabold text-signal md:text-5xl">500+</dd>
+          </div>
+          <div>
+            <dt className="text-sm text-muted md:text-base">Events Organized</dt>
+            <dd className="score text-4xl font-extrabold text-signal md:text-5xl">100+</dd>
+          </div>
+        </dl>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-12 px-5 py-16 lg:grid-cols-[1.4fr_1fr]">
-        <div>
-          <div className="flex items-baseline justify-between">
-            <h2 className="text-5xl font-800">Results</h2>
-            <Link href="/fixtures" className="font-semibold text-signal underline underline-offset-4">All fixtures</Link>
+      <section className="border-t border-rule">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 lg:grid-cols-[1fr_1.2fr]">
+          <div>
+            <h2 className="text-5xl font-800">About Aviyan Bay Area</h2>
+            <p className="mt-6 text-lg">
+              A non-profit founded in 2018 to enrich San Francisco Bay Area communities through inclusive sports and recreation.
+              We promote physical wellness, social connection and community spirit.
+            </p>
+            <dl className="mt-8 grid grid-cols-3 gap-4">
+              <div><dt className="text-sm text-muted">Years of service</dt><dd className="score text-5xl font-800">7+</dd></div>
+              <div><dt className="text-sm text-muted">Community members</dt><dd className="score text-5xl font-800">500+</dd></div>
+              <div><dt className="text-sm text-muted">Events organized</dt><dd className="score text-5xl font-800">100+</dd></div>
+            </dl>
           </div>
-          {latestResults.length === 0 ? (
-            <p className="mt-6 text-muted">No results yet. The first result appears here once the club records it.</p>
-          ) : (
-            <div className="mt-4 divide-y divide-rule border-y border-rule">
-              {latestResults.map((m) => (
-                <MatchCard key={m.id} m={m} />
+          <div>
+            <h2 className="text-4xl font-800">What we do</h2>
+            <ul className="mt-6 divide-y divide-rule border-y border-rule">
+              {[
+                ["Community Soccer Tournament", "Annual, 32 teams, 2 days at Golden Gate Park. Jersey, refreshments and awards included."],
+                ["Youth Basketball League", "Saturdays, September to March, ages 8–17, with certified coaches."],
+                ["Family Fun Run", "Monthly 5K family run on the first Sunday. 1K and 3K options. Breakfast and kids' activities."],
+                ["Swimming Classes", "Year-round, all ages, from beginner to competitive prep. Adaptive programs included."],
+                ["Community Picnic", "Annual at Crissy Field for about 500 families. Free admission."],
+                ["Tennis Workshops", "Weekly on Wednesday evenings with USPTA-certified coaches. Equipment provided."],
+              ].map(([title, text]) => (
+                <li key={title} className="py-4">
+                  <p className="text-xl font-semibold">{title}</p>
+                  <p className="mt-1 text-muted">{text}</p>
+                </li>
               ))}
-            </div>
-          )}
-        </div>
-
-        <div className="grid content-start gap-12">
-          <div>
-            <h2 className="text-4xl font-800">Top scorers</h2>
-            {topFive.length === 0 ? (
-              <p className="mt-4 text-muted">No goals yet.</p>
-            ) : (
-              <ol className="mt-4 divide-y divide-rule border-y border-rule">
-                {topFive.map((s) => (
-                  <li key={s.playerId} className="flex items-center justify-between py-3">
-                    <span>
-                      <span className="font-semibold">{s.name}</span>
-                      <span className="text-muted"> · {s.teamName}</span>
-                    </span>
-                    <span className="score text-3xl font-800">{s.goals}</span>
-                  </li>
-                ))}
-              </ol>
-            )}
-            <Link href="/scorers" className="mt-4 inline-block font-semibold text-signal underline underline-offset-4">All scorers</Link>
-          </div>
-
-          <div>
-            <h2 className="text-4xl font-800">Next up</h2>
-            {nextUp.length === 0 ? (
-              <p className="mt-4 text-muted">No upcoming matches. The draw creates them.</p>
-            ) : (
-              <ul className="mt-4 divide-y divide-rule border-y border-rule">
-                {nextUp.map((m) => (
-                  <li key={m.id} className="py-3">
-                    <p className="font-semibold">{m.homeTeam.name} v {m.awayTeam.name}</p>
-                    <p className="text-sm text-muted">
-                      {m.scheduledAt ? formatDay(m.scheduledAt) : "Time TBD"}{m.pitch ? ` · ${m.pitch}` : ""}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            )}
+            </ul>
           </div>
         </div>
       </section>
@@ -134,8 +107,7 @@ export default async function Home() {
             </div>
             <div>
               <dt className="text-muted">Tournament</dt>
-              <dd className="text-2xl font-semibold">{formatDay(event.startDate)}</dd>
-              <dd className="text-sm text-muted">{event.venue}</dd>
+              <dd className="text-2xl font-semibold">{formatEventDates(event.startDate, event.endDate)}</dd>
             </div>
           </dl>
         </div>

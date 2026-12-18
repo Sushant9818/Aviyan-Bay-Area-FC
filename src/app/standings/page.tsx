@@ -1,6 +1,7 @@
 import { getStandings } from "@/lib/tournament";
 import { publicEvent } from "@/lib/public-event";
 import { CATEGORY_LABEL } from "@/lib/rules";
+import { EmptyState } from "@/components/EmptyState";
 
 export const dynamic = "force-dynamic";
 
@@ -10,13 +11,13 @@ export default async function StandingsPage({ searchParams }: { searchParams: Pr
   const tables = await getStandings(event.id);
   return (
     <section className="mx-auto max-w-6xl px-5 py-12">
-      <h1 className="text-6xl font-800">Standings</h1>
+      <h1 className="text-4xl font-extrabold text-ink md:text-5xl">Standings</h1>
       <p className="mt-3 text-muted">{event.name}. Points, then goal difference, then goals scored.</p>
-      {tables.length === 0 && <p className="mt-10 text-muted">Standings appear after the draw.</p>}
+      {tables.length === 0 && <EmptyState title="No standings yet" text="Standings appear after the draw and the first results." />}
       {tables.map((g) => (
         <div key={`${g.category}-${g.group}`} className="mt-12">
           <h2 className="text-4xl font-800">{CATEGORY_LABEL[g.category]} · Group {g.group}</h2>
-          <div className="mt-4 overflow-x-auto">
+          <div className="mt-4 overflow-x-auto rounded-2xl bg-white p-2 shadow-sm ring-1 ring-rule">
             <table className="w-full min-w-[520px] text-right">
               <thead className="border-b-2 border-ink text-sm text-muted">
                 <tr>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ActionForm, SubmitButton, ghostBtn, dangerBtn, primaryBtn, inputClass } from "@/components/ActionForm";
 import { listEvents } from "@/lib/tournament";
-import { formatDay } from "@/lib/time";
+import { formatDay, formatEventDates } from "@/lib/time";
 import { createEventAction, deleteEventAction, setCurrentEventAction } from "../actions";
 import { EventFields } from "../EventFields";
 
@@ -30,7 +30,7 @@ export default async function AdminEvents() {
                 {e.name} {e.isCurrent && <span className="ml-2 rounded bg-signal px-2 py-0.5 text-sm text-ink">Public now</span>}
               </p>
               <p className="text-sm text-muted">
-                {formatDay(e.startDate)} · {e.venue} · /events/{e.slug}
+                {formatEventDates(e.startDate, e.endDate)} · {e.venue} · /events/{e.slug}
               </p>
               <div className="mt-2 flex flex-wrap gap-3 text-sm">
                 <Link href={`/events/${e.slug}`} className="text-signal underline underline-offset-4">Public page</Link>

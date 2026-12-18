@@ -10,6 +10,7 @@ const links = [
   { href: "/admin", label: "Overview" },
   { href: "/admin/teams", label: "Teams" },
   { href: "/admin/matches", label: "Matches" },
+  { href: "/admin/registrations", label: "Registrations" },
   { href: "/admin/gallery", label: "Gallery" },
   { href: "/admin/settings", label: "Event settings" },
   { href: "/admin/events", label: "Events" },

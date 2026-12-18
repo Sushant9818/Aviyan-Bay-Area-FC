@@ -12,6 +12,8 @@ type Defaults = {
   drawVenue: string | null;
   entryFee: number;
   posterUrl?: string | null;
+  kind?: string;
+  details?: string | null;
 };
 
 const dateInput = (d: Date | null) => (d ? toPacificInput(d).slice(0, 10) : "");
@@ -56,6 +58,23 @@ export function EventFields({ d, makeCurrentOption = false }: { d?: Defaults; ma
       <label>
         <span className="font-semibold">Draw venue</span>
         <input name="drawVenue" defaultValue={d?.drawVenue ?? ""} className={inputClass} />
+      </label>
+      <fieldset className="sm:col-span-2">
+        <legend className="font-semibold">Event type</legend>
+        <div className="mt-2 flex flex-wrap gap-4 text-sm">
+          <label className="flex items-center gap-2">
+            <input type="radio" name="kind" value="TEAM" defaultChecked={(d?.kind ?? "TEAM") === "TEAM"} className="accent-signal" />
+            Team tournament (teams, draw, standings)
+          </label>
+          <label className="flex items-center gap-2">
+            <input type="radio" name="kind" value="INFO" defaultChecked={d?.kind === "INFO"} className="accent-signal" />
+            Info event (poster and details only)
+          </label>
+        </div>
+      </fieldset>
+      <label className="sm:col-span-2">
+        <span className="font-semibold">Details (info events)</span>
+        <textarea name="details" rows={5} defaultValue={d?.details ?? ""} placeholder={"One line per item, e.g.\nFormat: 1v1, best of 3\nPrizes: Cash, trophies, medals\nContact: Rajiv +1 (510) 289-6522"} className={inputClass} />
       </label>
       <label className="sm:col-span-2">
         <span className="font-semibold">Poster (flyer)</span>

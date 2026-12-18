@@ -1,4 +1,5 @@
 import { listPhotos } from "@/lib/gallery";
+import { EmptyState } from "@/components/EmptyState";
 
 export const dynamic = "force-dynamic";
 
@@ -6,10 +7,10 @@ export default async function GalleryPage() {
   const photos = await listPhotos();
   return (
     <section className="mx-auto max-w-6xl px-5 py-12">
-      <h1 className="text-6xl font-800">Gallery</h1>
+      <h1 className="text-4xl font-extrabold text-ink md:text-5xl">Gallery</h1>
       <p className="mt-3 text-muted">Photos from the club and the tournament.</p>
       {photos.length === 0 ? (
-        <p className="mt-10 text-muted">No photos yet.</p>
+        <EmptyState title="No photos yet" text="Photos from the club and the tournament will appear here." />
       ) : (
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {photos.map((p) => (

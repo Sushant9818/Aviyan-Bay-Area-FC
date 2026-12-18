@@ -2,6 +2,7 @@ import { MatchCard } from "@/components/MatchCard";
 import { listMatches } from "@/lib/tournament";
 import { publicEvent } from "@/lib/public-event";
 import { CATEGORY_OPTIONS, isCategoryValue, type CategoryValue } from "@/lib/rules";
+import { EmptyState } from "@/components/EmptyState";
 
 export const dynamic = "force-dynamic";
 
@@ -14,7 +15,7 @@ export default async function FixturesPage({ searchParams }: { searchParams: Pro
 
   return (
     <section className="mx-auto max-w-6xl px-5 py-12">
-      <h1 className="text-6xl font-800">Fixtures</h1>
+      <h1 className="text-4xl font-extrabold text-ink md:text-5xl">Fixtures</h1>
       <p className="mt-3 text-muted">{event.name}</p>
       <div className="mt-6 flex gap-2">
         {CATEGORY_OPTIONS.map((c) => (
@@ -22,7 +23,7 @@ export default async function FixturesPage({ searchParams }: { searchParams: Pro
             key={c.value}
             href={`/fixtures?category=${c.value}${eventQ}`}
             aria-current={c.value === active ? "page" : undefined}
-            className={`rounded px-4 py-2 font-semibold ${c.value === active ? "bg-ink text-paper" : "border border-rule hover:border-ink"}`}
+            className={`rounded px-4 py-2 font-semibold ${c.value === active ? "bg-signal text-white" : "border border-rule hover:border-ink"}`}
           >
             {c.label}
           </a>
@@ -30,9 +31,9 @@ export default async function FixturesPage({ searchParams }: { searchParams: Pro
       </div>
 
       {matches.length === 0 ? (
-        <p className="mt-10 text-muted">No fixtures yet. They appear after the draw.</p>
+        <EmptyState title="No fixtures yet" text="Fixtures appear here after the draw." href="/register" cta="Register a team" />
       ) : (
-        <div className="mt-8 divide-y divide-rule border-y border-rule">
+        <div className="mt-8 grid gap-4">
           {matches.map((m) => (
             <MatchCard key={m.id} m={m} showCategory={false} />
           ))}

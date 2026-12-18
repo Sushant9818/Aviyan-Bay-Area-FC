@@ -7,33 +7,39 @@ export function goalLabel(g: MatchRow["goals"][number]) {
   return `${g.player?.fullName ?? "Unknown"} ${g.minute}'${suffix}`;
 }
 
-// One fixture or result. Winner is bold; finished draws say so.
+// One fixture or result as a card. Winner is bold; status shows as a pill.
 export function MatchCard({ m, showCategory = true }: { m: MatchRow; showCategory?: boolean }) {
   const s = scoreOf(m);
   const finished = m.status === "FINISHED";
   const live = m.status === "LIVE";
   const winnerId = !finished ? null : s.home > s.away ? m.homeTeamId : s.away > s.home ? m.awayTeamId : null;
 
-  const detail = finished
-    ? winnerId
-      ? `Full time · Winner: ${winnerId === m.homeTeamId ? m.homeTeam.name : m.awayTeam.name}`
-      : "Full time · Draw"
+  const pill = finished
+    ? winnerId ? "Full time" : "Full time · Draw"
     : live
-      ? "Live"
-      : `${m.scheduledAt ? formatKickoff(m.scheduledAt) : "Time TBD"}${m.pitch ? ` · ${m.pitch}` : ""}`;
+      ? "Live now"
+      : m.scheduledAt ? formatKickoff(m.scheduledAt) : "Time TBD";
 
   return (
-    <article className="py-5">
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4">
-        <span className={`text-right text-xl ${winnerId === m.homeTeamId ? "font-800" : "font-semibold"}`}>{m.homeTeam.name}</span>
-        <span className="score text-center text-4xl font-800">{finished || live ? `${s.home}–${s.away}` : "v"}</span>
-        <span className={`text-xl ${winnerId === m.awayTeamId ? "font-800" : "font-semibold"}`}>{m.awayTeam.name}</span>
+    <article className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-rule transition-shadow hover:shadow-md">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span className={`rounded-full px-3 py-1 font-semibold ${live ? "bg-red-600 text-white" : finished ? "bg-ink/10 text-ink" : "bg-signal/15 text-signal"}`}>
+          {pill}
+        </span>
+        <span className="text-muted">
+          {showCategory && `${CATEGORY_LABEL[m.group.category.name]} · `}Group {m.group.name}
+          {m.pitch ? ` · ${m.pitch}` : ""}
+        </span>
       </div>
-      <p className="mt-2 text-center text-sm text-muted">
-        {showCategory && `${CATEGORY_LABEL[m.group.category.name]} · `}Group {m.group.name} · {detail}
-      </p>
+      <div className="mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+        <span className={`text-right text-lg ${winnerId === m.homeTeamId ? "font-extrabold text-ink" : "font-semibold text-ink/80"}`}>{m.homeTeam.name}</span>
+        <span className="score rounded-xl bg-paper px-4 py-1 text-center text-3xl font-extrabold text-ink">
+          {finished || live ? `${s.home}–${s.away}` : "vs"}
+        </span>
+        <span className={`text-lg ${winnerId === m.awayTeamId ? "font-extrabold text-ink" : "font-semibold text-ink/80"}`}>{m.awayTeam.name}</span>
+      </div>
       {m.goals.length > 0 && (
-        <p className="mt-2 text-center text-sm">{m.goals.map(goalLabel).join("  ·  ")}</p>
+        <p className="mt-4 border-t border-rule pt-3 text-center text-sm text-muted">{m.goals.map(goalLabel).join("  ·  ")}</p>
       )}
     </article>
   );

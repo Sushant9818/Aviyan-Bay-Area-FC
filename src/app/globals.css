@@ -2,11 +2,11 @@
 
 /* Palette from the club logo + tournament poster */
 :root {
-  --ink: #141c2b; /* logo navy */
-  --signal: #f7931e; /* logo orange */
-  --paper: #f3f1ec; /* logo off-white */
-  --rule: #d6d1c4; /* printed tie-sheet rule */
-  --muted: #5b6375;
+  --ink: #1f2a44; /* headings and text */
+  --signal: #ff8c42; /* orange accent */
+  --paper: #fdf8f4; /* page background */
+  --rule: #e5e7eb; /* dividers and card borders */
+  --muted: #6b7280; /* secondary text */
   --background: var(--paper);
   --foreground: var(--ink);
 }
@@ -17,8 +17,8 @@
   --color-paper: var(--paper);
   --color-rule: var(--rule);
   --color-muted: var(--muted);
-  --font-sans: var(--font-barlow);
-  --font-display: var(--font-barlow-condensed);
+  --font-sans: var(--font-poppins);
+  --font-display: var(--font-poppins);
 }
 
 html {
@@ -30,6 +30,8 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), sans-serif;
   -webkit-font-smoothing: antialiased;
+  background: linear-gradient(135deg, #fbf7f4 0%, #fff3ea 100%);
+  background-attachment: fixed;
 }
 
 h1,
