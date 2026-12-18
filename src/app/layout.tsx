@@ -41,7 +41,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4">
             <Link href="/" className="flex items-center gap-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/abafc-logo.png" alt="Aviyan Bay Area FC" className="h-20 w-20 shrink-0 rounded-full bg-paper object-contain" />
+              <img src="/abafc-logo.png" alt="Aviyan Bay Area FC logo" className="h-16 w-auto shrink-0 rounded bg-paper px-2 py-1" />
               <span className="font-display text-3xl font-semibold">Aviyan Bay Area</span>
             </Link>
             <nav aria-label="Main" className="flex flex-wrap gap-x-5 gap-y-1 text-base font-medium">
